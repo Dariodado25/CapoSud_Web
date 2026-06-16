@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Che viaggio sei? — Il test di Capo Sud</title>
+  <meta name="description" content="Cinque domande, un minuto: scopri quale itinerario in Sudafrica fa per te. Il test di Capo Sud." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F1E9D8'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='20' fill='%23C46A3F' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+  <meta property="og:title" content="Che viaggio sei? — Il test di Capo Sud" />
+  <meta property="og:description" content="5 domande, 1 minuto, niente email: ti dico quale itinerario in Sudafrica fa per te." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="it_IT" />
+  <link rel="stylesheet" href="css/vintage-bridge.css" />
+  <link rel="stylesheet" href="css/shared-features.css" />
+  <style>
+    .quiz-head {
+      padding: 140px 0 36px;
+      max-width: 760px;
+      margin: 0 auto;
+      padding-left: var(--gutter, 24px);
+      padding-right: var(--gutter, 24px);
+      text-align: center;
+    }
+    .quiz-head .crumbs { margin-bottom: 18px; justify-content: center; display: flex; flex-wrap: wrap; }
+    .quiz-head h1 {
+      font-family: var(--display);
+      font-size: clamp(44px, 6.5vw, 80px);
+      line-height: 1.02;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+    .quiz-head h1 em { color: var(--ocra); }
+    .quiz-head p { font-size: 17px; color: var(--ink-soft); margin: 0 auto; max-width: 480px; line-height: 1.6; }
+
+    .quiz-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 26px var(--gutter, 24px) 110px;
+    }
+    .quiz-card {
+      border: 1px solid var(--ink);
+      background: rgba(241, 233, 216, 0.72);
+      box-shadow: 6px 8px 0 rgba(26, 20, 16, 0.18);
+      padding: clamp(28px, 5vw, 54px);
+    }
+    .quiz-prog {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+    .quiz-bar {
+      height: 6px;
+      border: 1px solid var(--ink);
+      margin-bottom: 38px;
+      background: rgba(234, 223, 200, 0.6);
+    }
+    .quiz-bar i {
+      display: block;
+      height: 100%;
+      width: 20%;
+      background: var(--ocra);
+      transition: width 0.35s ease;
+    }
+    .quiz-q {
+      font-family: var(--display);
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin: 0 0 30px;
+    }
+    .quiz-opts { display: grid; gap: 12px; }
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+      background: transparent;
+      border: 1px solid var(--line);
+      padding: 15px 18px;
+      min-height: 48px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+    .quiz-opt:hover {
+      border-color: var(--ink);
+      background: rgba(234, 223, 200, 0.7);
+      transform: translateX(4px);
+      color: var(--ink);
+    }
+    .quiz-opt b {
+      flex: none;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--ocra-dk);
+      color: var(--ocra-dk);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .quiz-back {
+      display: inline-block;
+      margin-top: 26px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 3px;
+      cursor: pointer;
+    }
+    .quiz-back:hover { color: var(--ocra-dk); border-color: var(--ocra-dk); }
+    .quiz-back[hidden] { display: none; }
+
+    /* ---- risultato ---- */
+    .qr { text-align: center; }
+    .qr-kicker {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      display: block;
+      margin-bottom: 22px;
+    }
+    .qr-stamp {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ocra-dk);
+      border: 2px solid var(--ocra-dk);
+      box-shadow: inset 0 0 0 3px rgba(241, 233, 216, 0.9), inset 0 0 0 4.5px var(--ocra-dk);
+      padding: 12px 20px;
+      transform: rotate(-4deg);
+      margin-bottom: 22px;
+    }
+    .qr h2 {
+      font-family: var(--display);
+      font-size: clamp(34px, 5vw, 54px);
+      line-height: 1.05;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+    .qr h2 em { color: var(--ocra); }
+    .qr-text { font-size: 16.5px; color: var(--ink-soft); line-height: 1.65; max-width: 520px; margin: 0 auto 30px; }
+    .qr-itin {
+      border: 1.5px dashed var(--ink-soft);
+      padding: 22px 24px;
+      margin: 0 auto 30px;
+      max-width: 460px;
+      background: rgba(234, 223, 200, 0.5);
+    }
+    .qr-itin .mono-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ocra-dk);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .qr-itin strong {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .qr-itin span.qr-meta { font-size: 13.5px; color: var(--ink-soft); display: block; }
+    .qr-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .qr-cta-2 {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 3px;
+      align-self: center;
+    }
+    .qr-cta-2:hover { color: var(--ocra-dk); border-color: var(--ocra-dk); }
+    .qr-redo {
+      display: block;
+      margin: 30px auto 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 3px;
+      cursor: pointer;
+    }
+    .qr-redo:hover { color: var(--ocra-dk); border-color: var(--ocra-dk); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="index.html"><img src="uploads/logo-caposud.png" alt="Capo Sud" class="nav-logo-img" /><small>Blog</small></a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="blog.html">Blog</a></li>
+        <li><a class="nav-link" href="itinerari.html">Itinerari</a></li>
+        <li><a class="nav-link" href="mappa.html">Mappa</a></li>
+        <li><a class="nav-link" href="servizi.html">Servizi</a></li>
+        <li><a class="nav-link" href="chi-sono.html">Chi sono</a></li>
+      </ul>
+      <a class="nav-cta" href="servizi.html">Pianifica con me <span>→</span></a>
+      <button class="nav-burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="closeMenu">✕</button>
+    <a class="nav-logo" href="index.html"><img src="uploads/logo-caposud.png" alt="Capo Sud" class="nav-logo-img" /></a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="itinerari.html">Itinerari</a></li>
+      <li><a href="mappa.html">Mappa</a></li>
+      <li><a href="servizi.html">Servizi</a></li>
+      <li><a href="chi-sono.html">Chi sono</a></li>
+      <li><a href="contatti.html">Contatti</a></li>
+    </ul>
+  </div>
+
+  <!-- HEAD -->
+  <header class="quiz-head" data-screen-label="Quiz / Testata">
+    <div class="crumbs"><a href="index.html">Home</a> <span>/</span> Il test</div>
+    <h1>Che <em>viaggio</em> sei?</h1>
+    <p>Cinque domande, un minuto, niente email. Alla fine ti dico quale dei miei itinerari fa per te.</p>
+  </header>
+
+  <!-- TEST -->
+  <main class="quiz-wrap" data-screen-label="Quiz / Domande">
+    <div class="quiz-card" id="quizCard">
+      <div class="quiz-prog">
+        <span id="qProg">Domanda 1 / 5</span>
+        <span>— Il test · pag. 44</span>
+      </div>
+      <div class="quiz-bar"><i id="qBar"></i></div>
+      <h2 class="quiz-q" id="qText">—</h2>
+      <div class="quiz-opts" id="qOpts"></div>
+      <button class="quiz-back" id="qBack" type="button" hidden>← Domanda precedente</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo"><img src="uploads/logo-caposud.png" alt="Capo Sud" class="nav-logo-img" /></div>
+          <p>Il Sudafrica spiegato da chi ci vive. Storie e itinerari da Dario, romano in Sudafrica.</p>
+        </div>
+        <div><h5>Esplora</h5><ul><li><a href="index.html">Home</a></li><li><a href="blog.html">Blog</a></li><li><a href="itinerari.html">Itinerari</a></li><li><a href="mappa.html">Mappa</a></li><li><a href="archivio.html">Archivio</a></li></ul></div>
+        <div><h5>Lavora con me</h5><ul><li><a href="chi-sono.html">Chi sono</a></li><li><a href="servizi.html">Consulenza</a></li><li><a href="contatti.html">Contatti</a></li></ul></div>
+        <div>
+          <h5>Sawubona Bot</h5>
+          <p style="color:rgba(255,255,255,0.7); font-size:14px; line-height: 1.5; margin: 0 0 12px;">Risposte 24/7 su Telegram.</p>
+          <a class="btn btn-primary" href="https://t.me/CapoSudBot" style="padding:10px 16px; min-height:auto;">Apri Sawubona →</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Fatto con ☀️ da Dario — da qualche parte in Sudafrica</span>
+        <span>© 2026 Capo Sud</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PROFILES = {
+      road: {
+        stamp: 'Lo Stradista',
+        title: 'Sei uno <em>Stradista</em>.',
+        text: 'Per te il viaggio è la strada, non la lista delle cose da spuntare. Ti serve la costa: Cape Town come base di partenza, poi la Garden Route con tutte le soste che meriti. Niente sveglie militari — ma il pieno fallo la sera prima.',
+        itin: 'Cape Town + Garden Route',
+        meta: '10 giorni · ~1.200 km · livello medio',
+        link: 'itinerari.html',
+        linkText: 'Vedi l\u2019itinerario →'
+      },
+      ranger: {
+        stamp: 'Il Ranger',
+        title: 'Sei un <em>Ranger</em>.',
+        text: 'Tu in Sudafrica ci vai per gli animali, ammettilo. Kruger self-drive, alba al cancello, binocolo al collo. Il mio itinerario lungo è scritto per te — comprese le due o tre cose che nessuno ti dice prima di partire.',
+        itin: 'Grande Safari Sudafricano',
+        meta: '14 giorni · Kruger + riserve · livello avanzato',
+        link: 'itinerari.html',
+        linkText: 'Vedi l\u2019itinerario →'
+      },
+      city: {
+        stamp: 'Il Capetoniano',
+        title: 'Sei un <em>Capetoniano</em>.',
+        text: 'A te serve una base sola e una città che non finisce mai: Cape Town. Quartieri, mercati, oceano e cucina — cinque giorni fatti bene valgono più di dieci di corsa. Ho scritto una guida apposta, con i posti dove vado io.',
+        itin: 'Cape Town in 5 giorni',
+        meta: '5 giorni · una sola base · livello facile',
+        link: 'servizi.html',
+        linkText: 'Scarica la guida →'
+      }
+    };
+
+    const QUESTIONS = [
+      { q: 'È il tuo primo giorno in Sudafrica. Cosa fai?', opts: [
+        { t: 'Noleggio l\u2019auto e parto: voglio vedere dove arriva la strada', p: 'road' },
+        { t: 'Controllo a che ora apre il cancello del parco più vicino', p: 'ranger' },
+        { t: 'Mollo le valigie e mi perdo in città fino a sera', p: 'city' }
+      ]},
+      { q: 'Sveglia alle 4:45 del mattino. Tu…', opts: [
+        { t: 'Se in palio c\u2019è un leopardo, sono già in macchina', p: 'ranger' },
+        { t: 'Solo per un\u2019alba sull\u2019oceano che vale il viaggio', p: 'road' },
+        { t: 'Le 4:45 le vedo solo se non sono ancora andato a dormire', p: 'city' }
+      ]},
+      { q: 'Hai 100 € extra da spendere. Dove vanno?', opts: [
+        { t: 'Game drive al tramonto con ranger privato', p: 'ranger' },
+        { t: 'Una notte in più in una guesthouse sulla Garden Route', p: 'road' },
+        { t: 'Una cena seria e un jazz club a Cape Town', p: 'city' }
+      ]},
+      { q: 'La foto che vuoi portare a casa:', opts: [
+        { t: 'Un elefante che attraversa la strada davanti al cofano', p: 'ranger' },
+        { t: 'La costa infinita dal finestrino, musica alta', p: 'road' },
+        { t: 'Le case colorate del Bo-Kaap con la gente dentro', p: 'city' }
+      ]},
+      { q: 'Quanto tempo hai, onestamente?', opts: [
+        { t: 'Una settimana scarsa', p: 'city' },
+        { t: 'Dieci giorni pieni', p: 'road' },
+        { t: 'Due settimane o più: si fa sul serio', p: 'ranger' }
+      ]}
+    ];
+
+    const LETTERS = ['A', 'B', 'C'];
+    const card = document.getElementById('quizCard');
+    let step = 0;
+    let answers = [];
+
+    function renderQuestion() {
+      const q = QUESTIONS[step];
+      document.getElementById('qProg').textContent = 'Domanda ' + (step + 1) + ' / ' + QUESTIONS.length;
+      document.getElementById('qBar').style.width = ((step + 1) / QUESTIONS.length * 100) + '%';
+      document.getElementById('qText').textContent = q.q;
+      const box = document.getElementById('qOpts');
+      box.innerHTML = '';
+      q.opts.forEach(function (o, i) {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.type = 'button';
+        b.innerHTML = '<b>' + LETTERS[i] + '</b><span>' + o.t + '</span>';
+        b.addEventListener('click', function () {
+          answers[step] = o.p;
+          if (step < QUESTIONS.length - 1) { step++; renderQuestion(); }
+          else renderResult();
+        });
+        box.appendChild(b);
+      });
+      const back = document.getElementById('qBack');
+      back.hidden = step === 0;
+      card.scrollTop = 0;
+    }
+
+    document.getElementById('qBack').addEventListener('click', function () {
+      if (step > 0) { step--; renderQuestion(); }
+    });
+
+    function winner() {
+      const score = { road: 0, ranger: 0, city: 0 };
+      answers.forEach(function (p) { score[p]++; });
+      const max = Math.max(score.road, score.ranger, score.city);
+      const tied = Object.keys(score).filter(function (k) { return score[k] === max; });
+      if (tied.length === 1) return tied[0];
+      // pareggio: vince il profilo scelto più di recente
+      for (let i = answers.length - 1; i >= 0; i--) {
+        if (tied.indexOf(answers[i]) !== -1) return answers[i];
+      }
+      return tied[0];
+    }
+
+    function renderResult() {
+      const p = PROFILES[winner()];
+      card.innerHTML =
+        '<div class="qr">' +
+          '<span class="qr-kicker">— Risultato del test · Capo Sud</span>' +
+          '<div class="qr-stamp">' + p.stamp + '</div>' +
+          '<h2>' + p.title + '</h2>' +
+          '<p class="qr-text">' + p.text + '</p>' +
+          '<div class="qr-itin">' +
+            '<span class="mono-label">Il tuo itinerario</span>' +
+            '<strong>' + p.itin + '</strong>' +
+            '<span class="qr-meta">' + p.meta + '</span>' +
+          '</div>' +
+          '<div class="qr-ctas">' +
+            '<a class="btn btn-primary" href="servizi.html">Adattalo a te: consulenza 30 min</a>' +
+            '<a class="qr-cta-2" href="' + p.link + '">' + p.linkText + '</a>' +
+          '</div>' +
+          '<button class="qr-redo" type="button" id="qRedo">↺ Rifai il test</button>' +
+        '</div>';
+      document.getElementById('qRedo').addEventListener('click', function () {
+        step = 0; answers = [];
+        location.reload();
+      });
+    }
+
+    renderQuestion();
+  </script>
+  <script src="js/shared.js" defer></script>
+</body>
+</html>
